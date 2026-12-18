@@ -31,7 +31,7 @@ export default function MacbookNeoAccessoriesSection() {
 
           <div className="flex min-h-[220px] items-center justify-center overflow-hidden md:min-h-[255px] md:justify-end">
          <Image
-             src="assets/macaccessories.svg"
+             src="/assets/macaccessories.svg"
              alt=""
              width={390}
              height={340}

@@ -6,7 +6,7 @@ export default function BentoSection() {
       <div className="max-w-[1200px] mx-auto px-4">
         <div className="mb-12 rounded-[28px] bg-[#F5F5F7] px-6 pt-10 text-center md:px-10 md:pt-14">
           <Image
-            src="assets/logoneo.png"
+            src="/assets/logoneo.png"
             alt="MacBook Neo"
             width={240}
             height={44}
@@ -74,7 +74,7 @@ export default function BentoSection() {
               </div>
               <div className="md:col-span-6  ">
                 <Image
-                  src="assets/A18.png"
+                  src="/assets/A18.png"
                   alt=""
                   width={800}
                   height={480}
@@ -90,14 +90,14 @@ export default function BentoSection() {
               Brilliant 33.02 cm (13″) Liquid Retina display.◊
             </h3>
             {/* <Image
-              src="assets/liquid.png"
+              src="/assets/liquid.png"
               alt=""
               width={800}
               height={600}
               className="w-full h-auto pl-20 "
             /> */}
             <Image
-              src="assets/liquid.png"
+              src="/assets/liquid.png"
               alt=""
               width={800}
               height={260}
@@ -115,7 +115,7 @@ export default function BentoSection() {
             </div>
             <p className="text-gray-500 text-[17px]">of battery life.</p> */}
             <Image
-              src="assets/BatteryInfo.png"
+              src="/assets/BatteryInfo.png"
               alt="Battery Info"
               width={242}
               height={236}
@@ -155,7 +155,7 @@ export default function BentoSection() {
 
               <div className="md:col-span-6">
                 <Image
-                  src="assets/Background (1).svg"
+                  src="/assets/Background (1).svg"
                   alt=""
                   width={800}
                   height={500}
@@ -175,7 +175,7 @@ export default function BentoSection() {
                   {/* 1 */}
                   <div className="flex items-start gap-4">
                     <Image
-                      src="assets/1080p_FaceTime_HD_camera_captures.svg"
+                      src="/assets/1080p_FaceTime_HD_camera_captures.svg"
                       alt=""
                       width={40}
                       height={40}
@@ -192,7 +192,7 @@ export default function BentoSection() {
                   {/* 2 */}
                   <div className="flex items-start gap-4">
                     <Image
-                      src="assets/Two_built_in_microphones_isolate_and_enhance_your_voice.svg"
+                      src="/assets/Two_built_in_microphones_isolate_and_enhance_your_voice.svg"
                       alt=""
                       width={40}
                       height={40}
@@ -209,7 +209,7 @@ export default function BentoSection() {
                   {/* 3 */}
                   <div className="flex items-start gap-4">
                     <Image
-                      src="assets/Dual_side_firing_speakers_deliver_immersive_sound.svg"
+                      src="/assets/Dual_side_firing_speakers_deliver_immersive_sound.svg"
                       alt=""
                       width={40}
                       height={40}
@@ -227,7 +227,7 @@ export default function BentoSection() {
 
               <div className="md:col-span-6">
                 <Image
-                  src="assets/ADDMORE.png"
+                  src="/assets/ADDMORE.png"
                   alt=""
                   width={800}
                   height={500}
@@ -238,7 +238,7 @@ export default function BentoSection() {
           </div>
           <div className="md:col-span-12 bg-[#f5f5f7] rounded-[28px] p-0">
             <Image
-              src="assets/back.png"
+              src="/assets/back.png"
               alt=""
               width={1000}
               height={420}
@@ -249,7 +249,7 @@ export default function BentoSection() {
           {/* 7 */}
           <div className="md:col-span-6 bg-[#f5f5f7] rounded-[28px] p-0">
             <Image
-              src="assets/Background (1).svg"
+              src="/assets/Background (1).svg"
               alt=""
               width={600}
               height={400}
@@ -260,7 +260,7 @@ export default function BentoSection() {
           {/* 8 */}
           <div className="md:col-span-6 bg-[#f5f5f7] rounded-[28px] p-0">
             <Image
-              src="assets/Background (2).svg"
+              src="/assets/Background (2).svg"
               alt=""
               width={600}
               height={400}
@@ -282,13 +282,13 @@ export default function BentoSection() {
               </div>
               <div className="md:col-span-7 flex justify-end">
                 {/* <Image
-                  src="assets/macossimpleandintutive.png"
+                  src="/assets/macossimpleandintutive.png"
                   alt=""
                   width={800}
                   height={500}
                 /> */}
                 <Image
-                  src="assets/macossimpleandintutive.png"
+                  src="/assets/macossimpleandintutive.png"
                   alt=""
                   width={410}
                   height={220}
@@ -301,7 +301,7 @@ export default function BentoSection() {
           {/* 10 */}
           <div className="md:col-span-6 bg-[#f5f5f7] rounded-[28px] p-0">
             <Image
-              src="assets/macosapps.svg"
+              src="/assets/macosapps.svg"
               alt=""
               width={600}
               height={600}
@@ -321,7 +321,7 @@ export default function BentoSection() {
               </p>
             </div>
             <Image
-              src="assets/maciphone.svg"
+              src="/assets/maciphone.svg"
               alt=""
               width={430}
               height={400}
@@ -334,7 +334,7 @@ export default function BentoSection() {
             <div className="grid md:grid-cols-12 gap-8 items-center">
         <div className="order-2 md:order-1 md:col-span-5 pt-5">
   <Image
-    src="assets/No_compromises.png"
+    src="/assets/No_compromises.png"
     alt=""
     width={390}
     height={340}
@@ -353,7 +353,7 @@ export default function BentoSection() {
     {/* 1 */}
     <div className="flex items-start gap-4">
       <Image
-        src="assets/Antivirusprotection.svg"
+        src="/assets/Antivirusprotection.svg"
         alt=""
         width={40}
         height={40}
@@ -370,7 +370,7 @@ export default function BentoSection() {
     {/* 2 */}
     <div className="flex items-start gap-4">
       <Image
-        src="assets/AutomaticupdatesGet.svg"
+        src="/assets/AutomaticupdatesGet.svg"
         alt=""
         width={40}
         height={40}
@@ -387,7 +387,7 @@ export default function BentoSection() {
     {/* 3 */}
     <div className="flex items-start gap-4">
       <Image
-        src="assets/LockKeyorTouchID.svg"
+        src="/assets/LockKeyorTouchID.svg"
         alt=""
         width={40}
         height={40}
@@ -424,7 +424,7 @@ At your fingertips.
     {/* 1 */}
     <div className="flex items-start gap-4">
       <Image
-        src="assets/workflow.png"
+        src="/assets/workflow.png"
         alt=""
         width={40}
         height={40}
@@ -440,7 +440,7 @@ scroll, swipe and tap through your work.
     {/* 2 */}
     <div className="flex items-start gap-4">
       <Image
-        src="assets/keyboard.png"
+        src="/assets/keyboard.png"
         alt=""
         width={40}
         height={40}
@@ -461,7 +461,7 @@ your daily work stream.
 </div>
         <div className="md:col-span-5 pb-0 md:pb-10 lg-pb-10 xl:pb-10 sm:pb-10 pl-10 md:pl-10 lg-pl-10 xl:pl-10 sm:pl-10">
   <Image
-    src="assets/smootheer.svg"
+    src="/assets/smootheer.svg"
     alt=""
     width={390}
     height={340}
