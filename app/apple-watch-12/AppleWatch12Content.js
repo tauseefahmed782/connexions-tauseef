@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import productFrameSrc from "@/components/common/productFrameSrc";
 
 export default function AppleWatch12Content() {
   const frameRef = useRef(null);
@@ -34,7 +35,7 @@ export default function AppleWatch12Content() {
       <h1 className="sr-only">Apple Watch 12</h1>
       <iframe
         ref={frameRef}
-        src="/assets/apple-watch-12/index.html"
+        src={productFrameSrc("apple-watch-12")}
         title="Apple Watch 12 features and comparison"
         className="block w-full border-0"
         style={{ height: "100vh" }}

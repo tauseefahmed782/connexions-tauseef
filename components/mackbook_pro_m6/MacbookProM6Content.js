@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import productFrameSrc from "@/components/common/productFrameSrc";
 import useProductContactNavigation from "@/components/common/useProductContactNavigation";
 
 export default function MacbookProM6Content() {
@@ -36,7 +37,7 @@ export default function MacbookProM6Content() {
       <h1 className="sr-only">MacBook Pro M6</h1>
       <iframe
         ref={frameRef}
-        src="/assets/mackbook_pro_m6/index.html"
+        src={productFrameSrc("mackbook_pro_m6")}
         title="MacBook Pro M6 features and comparison"
         className="block w-full border-0"
         style={{ height: "100vh" }}

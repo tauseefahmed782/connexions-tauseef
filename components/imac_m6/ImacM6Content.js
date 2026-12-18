@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import productFrameSrc from "@/components/common/productFrameSrc";
 import useProductContactNavigation from "@/components/common/useProductContactNavigation";
 
 export default function ImacM6Content() {
@@ -36,7 +37,7 @@ export default function ImacM6Content() {
       <h1 className="sr-only">iMac M6</h1>
       <iframe
         ref={frameRef}
-        src="/assets/imac_m6/index.html"
+        src={productFrameSrc("imac_m6")}
         title="iMac M6 features and comparison"
         className="block w-full border-0"
         style={{ height: "100vh" }}

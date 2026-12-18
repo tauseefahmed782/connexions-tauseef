@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import productFrameSrc from "@/components/common/productFrameSrc";
 import useProductContactNavigation from "@/components/common/useProductContactNavigation";
 
 export default function MacbookProDisplayContent() {
@@ -36,7 +37,7 @@ export default function MacbookProDisplayContent() {
       <h1 className="sr-only">MacBook Pro with PROLED XDR Display</h1>
       <iframe
         ref={frameRef}
-        src="/assets/macbook-pro-with-proled-xdr-display/index.html"
+        src={productFrameSrc("macbook-pro-with-proled-xdr-display")}
         title="MacBook Pro with PROLED XDR Display features and comparison"
         className="block w-full border-0"
         style={{ height: "100vh" }}

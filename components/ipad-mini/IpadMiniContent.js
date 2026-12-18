@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import productFrameSrc from "@/components/common/productFrameSrc";
 import useProductContactNavigation from "@/components/common/useProductContactNavigation";
 
 export default function IpadMiniContent() {
@@ -36,7 +37,7 @@ export default function IpadMiniContent() {
       <h1 className="sr-only">iPad mini</h1>
       <iframe
         ref={frameRef}
-        src="/assets/ipad-mini/index.html"
+        src={productFrameSrc("ipad-mini")}
         title="iPad mini features and comparison"
         className="block w-full border-0"
         style={{ height: "100vh" }}

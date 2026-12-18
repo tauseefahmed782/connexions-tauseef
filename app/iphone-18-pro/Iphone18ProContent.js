@@ -1,6 +1,7 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useRef } from "react";
+import productFrameSrc from "@/components/common/productFrameSrc";
 
 export default function Iphone18ProContent() {
   const frameRef = useRef(null);
@@ -34,7 +35,7 @@ export default function Iphone18ProContent() {
       <h1 className="sr-only">iPhone 18 Pro</h1>
       <iframe
         ref={frameRef}
-        src="/assets/iphone18pro/index.html"
+        src={productFrameSrc("iphone18pro")}
         title="iPhone 18 Pro features and comparison"
         className="block w-full border-0"
         style={{ height: "100vh" }}

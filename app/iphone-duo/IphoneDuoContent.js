@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import productFrameSrc from "@/components/common/productFrameSrc";
 
 export default function IphoneDuoContent() {
   const frameRef = useRef(null);
@@ -34,7 +35,7 @@ export default function IphoneDuoContent() {
       <h1 className="sr-only">iPhone Duo</h1>
       <iframe
         ref={frameRef}
-        src="/assets/iphone-duo/index.html"
+        src={productFrameSrc("iphone-duo")}
         title="iPhone Duo features and comparison"
         className="block w-full border-0"
         style={{ height: "100vh" }}
