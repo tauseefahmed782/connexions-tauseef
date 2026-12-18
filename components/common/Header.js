@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -23,10 +23,12 @@ const Header = () => {
   const [openDropdown, setOpenDropdown] = useState(null);
   const [openNestedDropdown, setOpenNestedDropdown] = useState(null);
   const navRef = useRef(null);
+  const [openLaunchCategory, setOpenLaunchCategory] = useState(null);
 
   const toggleDropdown = (menu) => {
     setOpenDropdown(openDropdown === menu ? null : menu);
     setOpenNestedDropdown(null);
+    setOpenLaunchCategory(null);
   };
 
   const toggleNestedDropdown = (menu) => {
@@ -37,6 +39,7 @@ const Header = () => {
     event?.stopPropagation();
     setOpenDropdown(null);
     setOpenNestedDropdown(null);
+    setOpenLaunchCategory(null);
     if (!hasDropdown) {
       setMenuOpen(false);
     }
@@ -57,6 +60,7 @@ const Header = () => {
       if (navRef.current && !navRef.current.contains(e.target)) {
         setOpenDropdown(null);
         setOpenNestedDropdown(null);
+        setOpenLaunchCategory(null);
       }
     }
     document.addEventListener("mousedown", handleClickOutside);
@@ -69,27 +73,45 @@ const Header = () => {
     setMenuOpen(false);
     setOpenDropdown(null);
     setOpenNestedDropdown(null);
+    setOpenLaunchCategory(null);
   }, [pathname]);
 
-  // Helper function to check if nav item is active
-  const isNavItemActive = (item) => {
-    if (item.href && pathname === item.href) {
-      return true;
-    }
-    if (item.dropdown) {
-      return item.dropdown.some((sub) => {
-        if (sub.href && pathname === sub.href) {
-          return true;
-        }
-        if (sub.nested) {
-          return sub.nested.some((nested) => pathname === nested.href);
-        }
-        return false;
-      });
-    }
-    return false;
-  };
+  const isNavItemActive = (item) =>
+    item.href === pathname ||
+    (item.dropdown || item.nested || []).some(isNavItemActive);
 
+  const renderLaunchItem = (item) => {
+    const activeClass = isNavItemActive(item) ? "text-[#A6CE39]" : "";
+    if (!item.nested) {
+      return <Link href={item.href} className={`block py-1 ${activeClass}`} onClick={(event) => handleLinkClick(false, event)}>{item.label}</Link>;
+    }
+    const expanded = openLaunchCategory === item.label;
+    return (
+      <div
+        onMouseEnter={() => {
+          if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+            setOpenLaunchCategory(item.label);
+          }
+        }}
+      >
+        <div className="flex items-center justify-between gap-2">
+          {item.href ? (
+            <Link href={item.href} className={`flex-1 py-1 ${activeClass}`} onClick={(event) => handleLinkClick(false, event)}>{item.label}</Link>
+          ) : (
+            <button type="button" className={`flex-1 py-1 text-left ${activeClass}`} aria-expanded={expanded} onClick={(event) => { event.stopPropagation(); setOpenLaunchCategory(expanded ? null : item.label); }}>{item.label}</button>
+          )}
+          <button type="button" className="inline-flex h-8 w-8 items-center justify-center" aria-label={`Toggle ${item.label} devices`} aria-expanded={expanded} onClick={(event) => { event.stopPropagation(); setOpenLaunchCategory(expanded ? null : item.label); }}>
+            <ChevronDown size={14} className={expanded ? "rotate-180" : ""} />
+          </button>
+        </div>
+        {expanded && (
+          <ul className="border-l border-gray-200 pl-3">
+            {item.nested.map((device) => <li key={device.href}>{renderLaunchItem(device)}</li>)}
+          </ul>
+        )}
+      </div>
+    );
+  };
   const navItems = [
     { label: "Home", href: "/" },
     {
@@ -98,26 +120,36 @@ const Header = () => {
         {
           label: "Apple Launches",
           nested: [
+            {
+              label: "MacBook",
+              nested: [
+                { label: "Apple MacBook", href: "/apple-macbooks" },
+                { label: "MacBook Pro M6", href: "/mackbook_pro_m6" },
+                { label: "MacBook Pro with PROLED XDR Display", href: "/macbook-pro-with-proled-xdr-display" },
+                { label: "MacBook Neo", href: "/macbook-neo" },
+                { label: "MacBook Pro M5", href: "/macbookpro-m5" },
+                { label: "MacBook Air 5", href: "/macbook-air" },
+              ],
+            },
+            {
+              label: "iPhone",
+              nested: [
+                { label: "iPhone 18 Pro", href: "/iphone-18-pro" },
+                { label: "iPhone Duo", href: "/iphone-duo" },
+                { label: "iPhone 17", href: "/iphone-17" },
+                { label: "iPhone 17 Pro", href: "/iphone-17pro" },
+                { label: "iPhone 17 Air", href: "/iphone-17air" },
+                { label: "iPhone 17e", href: "/iphone-17e" },
+              ],
+            },
             { label: "iPad mini", href: "/ipad-mini" },
             { label: "iMac M6", href: "/imac_m6" },
-            { label: "MacBook Pro M6", href: "/mackbook_pro_m6" },
-            { label: "MacBook Pro with PROLED XDR Display", href: "/macbook-pro-with-proled-xdr-display" },
+            { label: "iPad Pro", href: "/ipadpro" },
             { label: "Apple Watch 12", href: "/apple-watch-12" },
-            { label: "iPhone 18 Pro", href: "/iphone-18-pro" },
-            { label: "iPhone Duo", href: "/iphone-duo" },
-            { label: "iPhone 17", href: "/iphone-17" },
-            { label: "iPhone 17 Pro", href: "/iphone-17pro" },
-            { label: "iPhone 17 Air", href: "/iphone-17air" },
-                        { label: "iPhone 17e ", href: "/iphone-17e" },
-                                    { label: "ipad Pro", href: "/ipadpro" },
-                                     { label: "Macbook Neo", href: "/macbook-neo" },
-            { label: "Macbook Pro M5", href: "/macbookpro-m5" },
-            { label: "Macbook Air 5", href: "/macbook-air" },
             { label: "Apple Watch SE3", href: "/apple-watch" },
             { label: "Apple Airpods Pro 3", href: "/apple-airpods" },
             { label: "Mac studio with m5 max and m5 ultra", href: "/mac-studio-with-m5-max-and-m5-ultra" },
             { label: "Mac mini with m6 and m5 pro", href: "/mac-mini-with-m6-and-m5-pro" },
-           
           ],
         },
         { label: "Apple Solutions", href: "/apple-solutions" },
@@ -140,7 +172,8 @@ const Header = () => {
   return (
     <>
       {/* Top Social + Contact Bar */}
-      <div className="w-full px-4 py-3 sm:px-8 sm:py-4 lg:px-20 bg-[#222] text-white flex flex-col sm:flex-row gap-2 sm:gap-3 justify-between items-center">
+      <div className="w-full px-4 py-3 sm:px-8 sm:py-4 lg:px-20 bg-[#222] text-white">
+      <div className="max-w-7xl mx-auto flex flex-col sm:flex-row gap-2 sm:gap-3 justify-between items-center">
         <div className="flex items-center gap-5 cursor-pointer">
           <Link
             href={"https://www.facebook.com/share/1DQySs4f9D/?mibextid=wwXIfr"}
@@ -180,12 +213,14 @@ const Header = () => {
           </a>
         </div>
       </div>
+      </div>
 
       {/* Main Nav */}
       <div
         ref={navRef}
-        className="relative z-40 px-4 py-4 sm:px-8 sm:py-5 lg:px-20 lg:py-6 flex flex-col gap-4 bg-white"
+        className="relative z-40 px-4 py-4 sm:px-8 sm:py-5 lg:px-20 lg:py-6 bg-white"
       >
+      <div className="max-w-7xl mx-auto flex flex-col gap-4">
         {/* Top Row */}
         <div className="flex items-center justify-between">
           {/* Logo */}
@@ -307,7 +342,7 @@ const Header = () => {
                         )}
                       </div>
                       {item.dropdown && openDropdown === item.label && (
-                        <ul className="absolute top-full left-0 mt-2 bg-white border border-gray-200 rounded text-sm p-2 w-40 z-50">
+                        <ul className="absolute top-full left-0 mt-2 bg-white border border-gray-200 rounded text-sm p-2 w-64 z-50">
                           {item.dropdown.map((sub, index) => (
                             <li
                               key={sub.label}
@@ -331,7 +366,7 @@ const Header = () => {
                                     <ChevronRight size={14} />
                                   </div>
                                   {openNestedDropdown === sub.label && (
-                                    <ul className="absolute left-full top-0 ml-1 bg-white border border-gray-200 rounded-md text-sm p-2 w-40 z-50">
+                                    <ul className="mt-2 bg-white border border-gray-200 rounded-md text-sm p-2 w-full max-h-[70vh] overflow-y-auto">
                                       {sub.nested.map(
                                         (nestedItem, nestedIndex) => (
                                           <li
@@ -343,15 +378,7 @@ const Header = () => {
                                                 : ""
                                             }`}
                                           >
-                                            <Link
-                                              href={nestedItem.href}
-                                              className={`block -mx-3 -my-1 px-3 py-1 ${pathname === nestedItem.href ? "text-[#A6CE39]" : ""}`}
-                                              onClick={(event) =>
-                                                handleLinkClick(false, event)
-                                              }
-                                            >
-                                              {nestedItem.label}
-                                            </Link>
+                                            {renderLaunchItem(nestedItem)}
                                           </li>
                                         )
                                       )}
@@ -426,7 +453,7 @@ const Header = () => {
                       )}
                     </div>
                     {item.dropdown && openDropdown === item.label && (
-                      <ul className="absolute top-full left-0 mt-2 bg-white border border-gray-200 rounded-md text-sm p-2 w-40 z-50">
+                      <ul className="absolute top-full left-0 mt-2 bg-white border border-gray-200 rounded-md text-sm p-2 w-64 z-50">
                         {item.dropdown.map((sub, index) => (
                           <li
                             key={sub.label}
@@ -450,7 +477,7 @@ const Header = () => {
                                   <ChevronRight size={14} />
                                 </div>
                                 {openNestedDropdown === sub.label && (
-                                  <ul className="absolute left-full top-0 ml-1 bg-white border border-gray-200 rounded-md text-sm p-2 w-40 z-50">
+                                  <ul className="absolute left-full top-0 ml-1 bg-white border border-gray-200 rounded-md text-sm p-2 w-64 max-h-[70vh] overflow-y-auto z-50">
                                     {sub.nested.map(
                                       (nestedItem, nestedIndex) => (
                                         <li
@@ -462,15 +489,7 @@ const Header = () => {
                                               : ""
                                           }`}
                                         >
-                                          <Link
-                                            href={nestedItem.href}
-                                            className={`block -mx-3 -my-1 px-3 py-1 ${pathname === nestedItem.href ? "text-[#A6CE39]" : ""}`}
-                                            onClick={(event) =>
-                                              handleLinkClick(false, event)
-                                            }
-                                          >
-                                            {nestedItem.label}
-                                          </Link>
+                                          {renderLaunchItem(nestedItem)}
                                         </li>
                                       )
                                     )}
@@ -605,15 +624,7 @@ const Header = () => {
                                       key={nestedItem.label}
                                       className="pl-6 pr-3 py-2 hover:bg-gray-100 cursor-pointer border-t border-gray-100"
                                     >
-                                      <Link
-                                        href={nestedItem.href}
-                                        className={`block -ml-6 -mr-3 -my-2 pl-6 pr-3 py-2 ${pathname === nestedItem.href ? "text-[#A6CE39]" : ""}`}
-                                        onClick={(event) =>
-                                          handleLinkClick(false, event)
-                                        }
-                                      >
-                                        {nestedItem.label}
-                                      </Link>
+                                      {renderLaunchItem(nestedItem)}
                                     </li>
                                   ))}
                                 </ul>
@@ -662,9 +673,9 @@ const Header = () => {
           </div> */}
         </div>
       </div>
+      </div>
     </>
   );
 };
 
 export default Header;
-

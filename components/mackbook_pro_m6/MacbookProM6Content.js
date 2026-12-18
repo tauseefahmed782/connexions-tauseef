@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import useProductContactNavigation from "@/components/common/useProductContactNavigation";
 
 export default function MacbookProM6Content() {
   const frameRef = useRef(null);
+  useProductContactNavigation(frameRef);
 
   useEffect(() => {
     const frame = frameRef.current;
@@ -46,5 +48,3 @@ export default function MacbookProM6Content() {
     </section>
   );
 }
-
-
